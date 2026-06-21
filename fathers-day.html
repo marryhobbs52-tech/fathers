@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>父亲节快乐</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #1a0800;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: default;
+  }
+
+  /* ========== 背景层 ========== */
+  .bg-layer {
+    position: fixed; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse at 50% 30%, #5c2a0a 0%, #3d1500 40%, #1a0800 70%);
+  }
+  .bg-layer::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(255,160,60,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(255,100,40,0.10) 0%, transparent 50%),
+                radial-gradient(circle at 50% 80%, rgba(255,200,80,0.08) 0%, transparent 40%);
+  }
+
+  /* 星星光点 */
+  .sparkles {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  }
+  .sparkle {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: #ffd0a0;
+    border-radius: 50%;
+    animation: sparkleFloat 4s ease-in-out infinite;
+    opacity: 0;
+  }
+
+  @keyframes sparkleFloat {
+    0%   { opacity: 0; transform: translateY(0) scale(0.5); }
+    50%  { opacity: 0.8; transform: translateY(-30px) scale(1.2); }
+    100% { opacity: 0; transform: translateY(-60px) scale(0.5); }
+  }
+
+  /* ========== 主内容区 ========== */
+  .main-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 40px 30px;
+    max-width: 420px;
+    width: 100%;
+  }
+
+  /* 大爱心 */
+  .heart-icon {
+    font-size: 80px;
+    animation: heartEntrance 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+               heartPulse 2.5s ease-in-out 1.2s infinite;
+    opacity: 0;
+    transform: scale(0);
+    display: inline-block;
+    filter: drop-shadow(0 0 30px rgba(255,100,60,0.5));
+  }
+  @keyframes heartEntrance {
+    0%   { opacity: 0; transform: scale(0) rotate(-20deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+  @keyframes heartPulse {
+    0%, 100% { transform: scale(1); }
+    15%  { transform: scale(1.12); }
+    30%  { transform: scale(1); }
+    45%  { transform: scale(1.08); }
+    60%  { transform: scale(1); }
+  }
+
+  /* 标题 */
+  .title {
+    font-size: 42px;
+    font-weight: 700;
+    color: #ffd0a0;
+    margin-top: 24px;
+    letter-spacing: 6px;
+    text-shadow: 0 0 40px rgba(255,160,80,0.5), 0 2px 4px rgba(0,0,0,0.3);
+    animation: fadeSlideUp 0.8s ease-out 0.4s forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  @keyframes fadeSlideUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 副标题 */
+  .subtitle {
+    font-size: 18px;
+    color: #e0a870;
+    margin-top: 10px;
+    letter-spacing: 3px;
+    animation: fadeSlideUp 0.8s ease-out 0.6s forwards;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  /* 分隔线 */
+  .divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #c08050, transparent);
+    margin: 28px auto;
+    border-radius: 1px;
+    animation: fadeSlideUp 0.8s ease-out 0.8s forwards;
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  /* 祝福语 */
+  .message {
+    font-size: 17px;
+    color: #e8c8a0;
+    line-height: 2;
+    letter-spacing: 1px;
+    animation: fadeSlideUp 0.8s ease-out 1.0s forwards;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .message .highlight {
+    color: #ffb060;
+    font-weight: 600;
+  }
+
+  /* 署名 */
+  .signature {
+    margin-top: 32px;
+    font-size: 16px;
+    color: #c09060;
+    letter-spacing: 2px;
+    animation: fadeSlideUp 0.8s ease-out 1.2s forwards;
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  /* 日期 */
+  .date {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #8a6040;
+    letter-spacing: 1px;
+    animation: fadeSlideUp 0.8s ease-out 1.3s forwards;
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  /* 音乐按钮 */
+  .music-btn {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 10;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,180,120,0.4);
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #e0a870;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    animation: fadeSlideUp 0.8s ease-out 1.5s forwards;
+    opacity: 0;
+  }
+  .music-btn:active {
+    background: rgba(255,255,255,0.15);
+    transform: scale(0.92);
+  }
+  .music-btn.playing {
+    border-color: rgba(255,160,80,0.7);
+    background: rgba(255,160,80,0.12);
+  }
+
+  /* 点击提示 */
+  .tap-hint {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    color: rgba(200,150,110,0.7);
+    font-size: 13px;
+    letter-spacing: 2px;
+    animation: fadeSlideUp 0.8s ease-out 1.6s forwards, hintPulse 2s ease-in-out 2.5s infinite;
+    opacity: 0;
+    pointer-events: none;
+  }
+  @keyframes hintPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  /* Canvas 粒子层 */
+  #particleCanvas {
+    position: fixed; inset: 0; z-index: 3; pointer-events: none;
+  }
+
+  /* ========== 响应式 ========== */
+  @media (max-width: 360px) {
+    .title { font-size: 34px; letter-spacing: 4px; }
+    .heart-icon { font-size: 64px; }
+    .message { font-size: 15px; }
+  }
+  @media (min-width: 768px) {
+    .title { font-size: 52px; }
+    .heart-icon { font-size: 100px; }
+    .message { font-size: 19px; max-width: 500px; margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 背景 -->
+<div class="bg-layer"></div>
+<div class="sparkles" id="sparkles"></div>
+
+<!-- 音乐按钮 -->
+<button class="music-btn" id="musicBtn" title="点击播放音乐">🎵</button>
+
+<!-- 粒子画布 -->
+<canvas id="particleCanvas"></canvas>
+
+<!-- 主内容 -->
+<main class="main-content">
+  <div class="heart-icon">❤️</div>
+  <h1 class="title">父亲节快乐</h1>
+  <p class="subtitle">Happy Father&#39;s Day</p>
+  <div class="divider"></div>
+  <p class="message">
+    感谢您一直以来的<span class="highlight">默默付出</span>与<span class="highlight">无私关爱</span>。<br>
+    您是我人生中最<span class="highlight">坚实的依靠</span>，<br>
+    也是我心中<span class="highlight">永远的榜样</span>。<br>
+    愿时光慢些，愿您<span class="highlight">健康平安</span>，<br>
+    <span class="highlight">幸福快乐</span>每一天。
+  </p>
+  <p class="signature">—— 您的孩子</p>
+  <p class="date">2026年6月21日 · 父亲节</p>
+</main>
+
+<!-- 点击提示 -->
+<div class="tap-hint">👆 轻触屏幕，送出爱心</div>
+
+<script>
+(function() {
+  // ============ 背景星光 ============
+  const sparklesEl = document.getElementById('sparkles');
+  for (let i = 0; i < 35; i++) {
+    const sparkle = document.createElement('div');
+    sparkle.className = 'sparkle';
+    sparkle.style.left = Math.random() * 100 + '%';
+    sparkle.style.top = Math.random() * 100 + '%';
+    sparkle.style.animationDelay = Math.random() * 5 + 's';
+    sparkle.style.animationDuration = (3 + Math.random() * 5) + 's';
+    sparkle.style.width = sparkle.style.height = (1 + Math.random() * 2.5) + 'px';
+    sparklesEl.appendChild(sparkle);
+  }
+
+  // ============ Canvas 爱心粒子 ============
+  const canvas = document.getElementById('particleCanvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  // 绘制心形路径
+  function heartPath(x, y, size) {
+    const s = size / 16;
+    ctx.beginPath();
+    ctx.moveTo(x, y - s * 4);
+    ctx.bezierCurveTo(x, y - s * 8, x - s * 8, y - s * 8, x - s * 8, y - s * 2);
+    ctx.bezierCurveTo(x - s * 8, y + s * 4, x, y + s * 8, x, y + s * 10);
+    ctx.bezierCurveTo(x, y + s * 8, x + s * 8, y + s * 4, x + s * 8, y - s * 2);
+    ctx.bezierCurveTo(x + s * 8, y - s * 8, x, y - s * 8, x, y - s * 4);
+    ctx.closePath();
+  }
+
+  function spawnHearts(clientX, clientY, count) {
+    const colors = [
+      '#ff6b6b', '#ff8e8e', '#ff4757', '#ff6348',
+      '#ff7f50', '#ffd700', '#ffaa5c', '#ff6b9d',
+      '#ff9999', '#e91e63', '#ff5722', '#ffc107',
+    ];
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 1.5 + Math.random() * 3.5;
+      const size = 8 + Math.random() * 20;
+      particles.push({
+        x: clientX + (Math.random() - 0.5) * 40,
+        y: clientY + (Math.random() - 0.5) * 20,
+        vx: Math.cos(angle) * speed * (0.4 + Math.random() * 0.6),
+        vy: -speed * (1.5 + Math.random() * 2) - 2,
+        size: size,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: 1,
+        life: 0.6 + Math.random() * 0.6,
+        age: 0,
+        rotation: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.08,
+      });
+    }
+    // 限制粒子总数
+    if (particles.length > 200) {
+      particles = particles.slice(-200);
+    }
+  }
+
+  function animate(timestamp) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles = particles.filter(p => {
+      p.age += 16.67 / 1000; // approx 60fps
+      const progress = p.age / p.life;
+      p.alpha = 1 - progress;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.03; // gravity
+      p.vx *= 0.995;
+      p.rotation += p.rotSpeed;
+
+      if (progress >= 1) return false;
+
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rotation);
+      const s = p.size * (1 - progress * 0.4);
+
+      // 绘制发光爱心
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = 8;
+      ctx.fillStyle = p.color;
+      heartPath(0, 0, s);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      // 高光
+      ctx.fillStyle = 'rgba(255,255,255,0.3)';
+      heartPath(0, -s * 0.2, s * 0.5);
+      ctx.fill();
+
+      ctx.restore();
+      return true;
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  // 点击 / 触摸事件
+  document.addEventListener('click', function(e) {
+    spawnHearts(e.clientX, e.clientY, 5 + Math.floor(Math.random() * 7));
+  });
+  document.addEventListener('touchstart', function(e) {
+    for (let i = 0; i < e.touches.length; i++) {
+      const t = e.touches[i];
+      spawnHearts(t.clientX, t.clientY, 4 + Math.floor(Math.random() * 6));
+    }
+  }, { passive: true });
+
+  // 初始爱心（页面加载后自动飘出几个）
+  setTimeout(() => {
+    const cx = window.innerWidth / 2;
+    const cy = window.innerHeight * 0.35;
+    spawnHearts(cx, cy, 8);
+  }, 1500);
+
+  requestAnimationFrame(animate);
+
+  // ============ Web Audio 背景音乐 ============
+  let audioCtx = null;
+  let isPlaying = false;
+  let musicInterval = null;
+  const musicBtn = document.getElementById('musicBtn');
+
+  // 简单的《感恩的心》片段旋律频率
+  function getMelodyNotes() {
+    // C大调音阶频率
+    const C4=261.63, D4=293.66, E4=329.63, F4=349.23, G4=392.00, A4=440.00, B4=493.88, C5=523.25;
+    // 温馨的小旋律
+    return [
+      { freq: G4, dur: 0.4 }, { freq: E4, dur: 0.3 }, { freq: D4, dur: 0.3 },
+      { freq: C4, dur: 0.5 }, { freq: D4, dur: 0.3 }, { freq: E4, dur: 0.3 },
+      { freq: C4, dur: 0.5 }, { freq: E4, dur: 0.4 }, { freq: G4, dur: 0.5 },
+      { freq: A4, dur: 0.4 }, { freq: G4, dur: 0.3 }, { freq: E4, dur: 0.5 },
+      { freq: D4, dur: 0.4 }, { freq: C4, dur: 0.3 }, { freq: D4, dur: 0.3 },
+      { freq: E4, dur: 0.6 }, { freq: C4, dur: 0.5 }, { freq: D4, dur: 0.3 },
+      { freq: E4, dur: 0.4 }, { freq: G4, dur: 0.5 }, { freq: E4, dur: 0.5 },
+      { freq: D4, dur: 0.4 }, { freq: C4, dur: 0.7 },
+    ];
+  }
+
+  function playNote(freq, startTime, duration, gain) {
+    const osc = audioCtx.createOscillator();
+    const gainNode = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gainNode.gain.setValueAtTime(0, startTime);
+    gainNode.gain.linearRampToValueAtTime(gain * 0.25, startTime + 0.05);
+    gainNode.gain.linearRampToValueAtTime(gain * 0.15, startTime + duration * 0.7);
+    gainNode.gain.linearRampToValueAtTime(0, startTime + duration);
+    osc.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+    osc.start(startTime);
+    osc.stop(startTime + duration + 0.05);
+  }
+
+  function startMusic() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    isPlaying = true;
+    musicBtn.textContent = '🎶';
+    musicBtn.classList.add('playing');
+    playMelodyLoop();
+  }
+
+  function stopMusic() {
+    isPlaying = false;
+    musicBtn.textContent = '🎵';
+    musicBtn.classList.remove('playing');
+    if (musicInterval) {
+      clearTimeout(musicInterval);
+      musicInterval = null;
+    }
+  }
+
+  function playMelodyLoop() {
+    if (!isPlaying) return;
+    const notes = getMelodyNotes();
+    let time = audioCtx.currentTime + 0.1;
+    for (const note of notes) {
+      playNote(note.freq, time, note.dur, 0.35);
+      time += note.dur;
+    }
+    const totalDuration = notes.reduce((sum, n) => sum + n.dur, 0);
+    musicInterval = setTimeout(playMelodyLoop, (totalDuration + 1.2) * 1000);
+  }
+
+  musicBtn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    if (isPlaying) {
+      stopMusic();
+    } else {
+      startMusic();
+    }
+  });
+
+  // 首次用户交互时也尝试启动（作为备选）
+  document.addEventListener('click', function initAudio() {
+    if (!isPlaying && audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }, { once: false });
+
+})();
+</script>
+</body>
+</html>
